@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ajmer Region Campaign Dashboard</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#f7f5f2;--card:#fff;--ink:#1b1620;--mute:#6b6670;--line:#e8e3dd;--zebra:#fbf9f7;--hov:#fdf1d8;--maroon:#8e1a1a;--yel:#f9b72b;
+--lo:#c0182f;--lob:#fde5e8;--mid:#a86200;--midb:#fdeccb;--hi:#177a48;--hib:#dcf3e6;--track:#ece7e1;
+box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15110f;--card:#211c1a;--ink:#f3eeea;--mute:#b0a8a2;--line:#3a322e;--zebra:#26201e;--hov:#3a2f17;--lo:#ff6b7d;--lob:#3d1c22;--mid:#f2b04a;--midb:#3a2c12;--hi:#4cc38a;--hib:#143525;--track:#3a322e}}
+:root[data-theme="dark"]{--bg:#15110f;--card:#211c1a;--ink:#f3eeea;--mute:#b0a8a2;--line:#3a322e;--zebra:#26201e;--hov:#3a2f17;--lo:#ff6b7d;--lob:#3d1c22;--mid:#f2b04a;--midb:#3a2c12;--hi:#4cc38a;--hib:#143525;--track:#3a322e}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,"Noto Sans","Segoe UI",system-ui,sans-serif}
+header{background:linear-gradient(115deg,#9a1c1c,#6d1020 62%,#4b0b18);border-bottom:4px solid var(--yel);color:#fff;padding:calc(20px + env(safe-area-inset-top,0px)) 16px 22px}
+.hw{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:18px 28px;justify-content:space-between;align-items:center}
+.brand{display:flex;gap:14px;align-items:center;min-width:260px}
+.logo{width:56px;height:56px;border-radius:14px;background:var(--yel);display:grid;place-items:center;font-size:26px;flex:none}
+.pill{display:inline-block;background:var(--yel);color:#3b1a00;font-weight:800;font-size:11.5px;letter-spacing:.5px;padding:3px 12px;border-radius:99px}
+.meta{color:var(--yel);font-weight:600;font-size:13px;margin:6px 0 2px}
+h1{font-size:26px;font-weight:800;line-height:1.15;margin:0;letter-spacing:-.4px}
+.hs{margin:4px 0 0;font-size:13.5px;opacity:.8}
+.ctl{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.ctl label{display:block;color:var(--yel);font-weight:700;font-size:11.5px;letter-spacing:.6px;margin-bottom:6px;text-transform:uppercase}
+select{font:inherit;font-weight:600;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;min-width:200px}
+select option{color:#1b1620}
+button.rs{font:inherit;font-weight:700;background:var(--yel);color:#3b1a00;border:0;border-radius:12px;padding:10px 20px;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:2px solid #fff;outline-offset:2px}
+main{max-width:1100px;margin:0 auto;padding:18px 16px 48px}
+.scope{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px;font-size:14px}
+.scope b.r{color:var(--maroon)}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#4fd1a1;margin-right:8px}
+.scope .src{background:var(--zebra);border:1px solid var(--line);border-radius:99px;padding:2px 12px;font-weight:600}.scope .hint{color:var(--mute);font-size:13px}
+nav{display:flex;gap:8px;overflow-x:auto;margin:16px 0}
+nav button{font:inherit;font-weight:600;font-size:14px;background:var(--card);border:1px solid var(--line);color:var(--mute);border-radius:99px;padding:8px 18px;cursor:pointer;white-space:nowrap}
+nav button[aria-selected=true]{background:var(--maroon);border-color:var(--maroon);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;position:relative}
+.k span{font-size:12px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;padding-right:44px;display:block;line-height:1.3}
+.k b{display:block;font-size:34px;font-weight:800;margin-top:10px;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.k small{display:block;color:var(--mute);margin-top:4px;font-size:12.5px}
+.k i{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-style:normal;font-size:18px;background:var(--zebra)}
+.c1 span{color:#475069}.c2 span{color:var(--hi)}.c3 span{color:#c47a00}.c4 span{color:var(--lo)}.c5 span{color:#2c4fb0}
+h2{font-size:17px;font-weight:800;margin:28px 0 12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th,td{padding:12px 16px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+th{font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#fff;background:#6d1020;white-space:nowrap}
+tbody tr:nth-child(even){background:var(--zebra)}tbody tr:hover{background:var(--hov)}tbody tr.sel{background:var(--hov);box-shadow:inset 4px 0 0 var(--yel)}
+tr.cl{cursor:pointer}tbody tr:last-child td{border-bottom:0}
+tfoot td{font-weight:800;background:var(--hov);border-top:2px solid var(--yel);border-bottom:0}
+.bar{min-width:110px;height:9px;background:var(--track);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;border-radius:5px;background:var(--lo)}
+.bar.m i{background:#e19a1b}.bar.h i{background:var(--hi)}
+.chip{display:inline-block;min-width:56px;text-align:center;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:700;background:var(--lob);color:var(--lo)}
+.chip.m{background:var(--midb);color:var(--mid)}.chip.h{background:var(--hib);color:var(--hi)}
+.note{color:var(--mute);font-size:13px;margin-top:14px;max-width:75ch}.na{color:var(--mute)}
+@media (max-width:560px){h1{font-size:21px}.k b{font-size:28px}select{min-width:0;width:100%}.ctl>div{flex:1}}
+</style></head><body>
+<header><div class="hw"><div class="brand"><div class="logo">✉</div><div>
+<span class="pill">DEPARTMENT OF POSTS • INDIA POST</span>
+<div class="meta" id="meta"></div><h1>Ajmer Region — Campaign Dashboard</h1>
+<p class="hs">DBU aur SDBU: Visiting Card aur Sticker campaign, supplied vs distributed tracker</p></div></div>
+<div class="ctl"><div><label for="f">Division filter</label><select id="f"></select></div><button class="rs" id="rs">Reset</button></div></div></header>
+<main>
+<div class="scope"><div><span class="dot"></span>Showing Scope: <b class="r" id="sc"></b></div><div><span class="src" id="src">Google Sheet se load ho raha hai...</span></div><div class="hint">Division table ki row par click karke filter lagao</div></div>
+<nav role="tablist" id="nav"></nav><section id="v"></section>
+<script>
+let D,divs;
+const C=[["dd","DBU Visiting Card","DBU","Distributed = form responses (1 response = 1 visit)."],["ds","DBU Sticker","DBU","Supplied sirf Division ke level par mila hai, isliye DBU table me sirf pasted ginti hai."],["sv","SDBU Visiting Card","Sub Division","Ajmer, Kishangarh aur Beawar sub division ka supplied sheet me nahi hai."],["ss","SDBU Sticker","Sub Division","Distributed = Google Form me darj sticker pasted responses."]];
+let F="",T="ov";
+const n=v=>v==null?"<span class=na>-</span>":v.toLocaleString("en-IN"),p=(x,s)=>s?(x/s*100).toFixed(1)+"%":"-";
+const sum=(a,k)=>a.reduce((t,r)=>t+(r[k]||0),0);
+const lv=(x,s)=>{const q=x/s*100;return q>=30?"h":q>=10?"m":""};
+const chip=(x,s)=>s?`<span class="chip ${lv(x,s)}">${p(x,s)}</span>`:"-";
+const bar=(x,s)=>s?`<div class="bar ${lv(x,s)}"><i style="width:${Math.min(100,x/s*100)}%"></i></div>`:"";
+const fl=a=>a.filter(r=>!F||r.d==F);
+const row=(a,b,s,x,cl)=>`<tr${cl}><td>${a}</td><td>${b}</td><td>${n(s)}</td><td>${n(x)}</td><td>${s==null?n(null):n(s-x)}</td><td>${chip(x,s)}</td><td>${bar(x,s)}</td></tr>`;
+const head=u=>`<thead><tr><th>${u[0]}</th><th>${u[1]}</th><th>Supplied</th><th>Distributed</th><th>Balance</th><th>%</th><th>Progress</th></tr></thead>`;
+const card=(cls,l,v,sub,ic)=>`<div class="k ${cls}"><span>${l}</span><i>${ic}</i><b>${v}</b>${sub?`<small>${sub}</small>`:""}</div>`;
+const f=document.getElementById("f"),v=document.getElementById("v"),nav=document.getElementById("nav");
+f.onchange=()=>{F=f.value;render()};document.getElementById("rs").onclick=()=>{F="";f.value="";render()};
+const tabs=[["ov","Overview"]].concat(C.map(c=>[c[0],c[1]]));
+function render(){
+document.getElementById("sc").textContent=F?F+" Division":`Ajmer Region (${divs.length} Divisions)`;
+nav.innerHTML=tabs.map(t=>`<button role="tab" aria-selected="${t[0]==T}" data-t="${t[0]}">${t[1]}</button>`).join("");
+nav.querySelectorAll("button").forEach(b=>b.onclick=()=>{T=b.dataset.t;render()});
+T=="ov"?overview():detail(C.find(c=>c[0]==T));
+v.querySelectorAll("tr.cl").forEach(r=>r.onclick=()=>{F=F==r.dataset.d?"":r.dataset.d;f.value=F;render()});}
+function overview(){
+const cr=C.map(c=>{const d=fl(D[c[0]].div);return[c[1],sum(d,"s"),sum(d,"x")]});
+const dl=divs.filter(d=>!F||d==F);
+const ic=["📮","🏷️","📬","🔖"],cc=["c1","c2","c3","c5"];
+v.innerHTML=`<div class="kpis">${cr.map((c,i)=>card(cc[i],c[0],n(c[2]),"Distributed • Supplied "+n(c[1])+" • "+p(c[2],c[1]),ic[i])).join("")}</div>
+<h2>Campaign-wise summary</h2><div class="box"><table><thead><tr><th>Campaign</th><th>Supplied</th><th>Distributed</th><th>Balance</th><th>%</th><th>Progress</th></tr></thead><tbody>${cr.map(c=>`<tr><td>${c[0]}</td><td>${n(c[1])}</td><td>${n(c[2])}</td><td>${n(c[1]-c[2])}</td><td>${chip(c[2],c[1])}</td><td>${bar(c[2],c[1])}</td></tr>`).join("")}</tbody></table></div>
+<h2>Division-wise distributed</h2><div class="box"><table><thead><tr><th>Division</th>${C.map(c=>`<th>${c[1]}</th>`).join("")}<th>Total</th></tr></thead><tbody>${dl.map(d=>{const x=C.map(c=>(D[c[0]].div.find(r=>r.d==d)||{x:0}).x);return`<tr class="cl${F==d?" sel":""}" data-d="${d}"><td>${d}</td>${x.map(k=>`<td>${n(k)}</td>`).join("")}<td>${n(x.reduce((a,b)=>a+b,0))}</td></tr>`}).join("")}</tbody><tfoot><tr><td>Total</td>${cr.map(c=>`<td>${n(c[2])}</td>`).join("")}<td>${n(cr.reduce((a,c)=>a+c[2],0))}</td></tr></tfoot></table></div>
+<p class="note">Alag spelling wale Division, DBU aur Sub Division naam mila diye gaye hain. DBU Visiting Card ki ek hi file ginti me li gayi hai.</p>`;}
+function detail(c){const d=D[c[0]],dv=fl(d.div),dr=fl(d.rows),S=sum(dv,"s"),X=sum(dv,"x");
+v.innerHTML=`<div class="kpis">${card("c1","Total Supplied",n(S),"","📦")}${card("c2","Total Distributed",n(X),"","✅")}${card("c3","Remaining Balance",n(S-X),"","⏳")}${card("c4","Utilization",p(X,S),"","📈")}${card("c5",c[2]+"s covered",n(dr.length),"","🏢")}</div>
+<h2>Division-wise summary</h2><div class="box"><table>${head(["Division","Units"])}<tbody>${dv.map(r=>row(r.d,d.rows.filter(q=>q.d==r.d).length+" "+c[2],r.s,r.x,` class="cl${F==r.d?" sel":""}" data-d="${r.d}"`)).join("")}</tbody><tfoot><tr><td>Total</td><td>${dr.length} ${c[2]}</td><td>${n(S)}</td><td>${n(X)}</td><td>${n(S-X)}</td><td>${chip(X,S)}</td><td></td></tr></tfoot></table></div>
+<h2>${c[2]}-wise summary</h2><div class="box"><table>${head(["Division",c[2]])}<tbody>${dr.map(r=>row(r.d,r.n,r.s,r.x,"")).join("")}</tbody></table></div>
+<p class="note">${c[3]} Chip rang: 30% ya zyada hara, 10 se 30% peela, 10% se kam laal.</p>`;}
+function init(d){D=d;divs=[...new Set(Object.values(D).flatMap(c=>c.div.map(r=>r.d)))].sort();
+f.innerHTML=`<option value="">All Divisions (Ajmer Region)</option>`+divs.map(x=>`<option>${x}</option>`).join("");
+document.getElementById("meta").textContent=`Executive Monitoring • ${divs.length} Divisions • ${D.ss.rows.length} Sub-Divisions`;
+document.getElementById("src").textContent="Live Google Sheet • "+new Date().toLocaleString("en-IN");render();}
+v.innerHTML='<p class="note">Data load ho raha hai...</p>';
+google.script.run.withSuccessHandler(init).withFailureHandler(e=>{v.innerHTML='<p class="note">Data nahi aaya: '+String(e.message||e).replace(/</g,"&lt;")+'</p>'}).getData();
+</script></main></body></html>
